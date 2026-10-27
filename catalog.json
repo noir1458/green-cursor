@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "default_style": "green-cursor",
+  "styles": [
+    {
+      "id": "green-cursor",
+      "name": "Green Cursor",
+      "version": "0.1.0",
+      "status": "ready",
+      "description": "검정 배경·선명한 녹색·고정폭 제목·직각 경계의 터미널 스타일",
+      "media": [
+        "blog",
+        "webapp",
+        "carousel"
+      ],
+      "design": "styles/green-cursor/DESIGN.md",
+      "example": "examples/green-cursor",
+      "preview": "previews/green-cursor/v0.1.0/first-look.jpg"
+    }
+  ]
+}

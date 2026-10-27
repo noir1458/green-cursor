@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function exportCursorCards(design,folder) {
+  const c=design.colors;
+  const mono=design.typography.mono.fontFamily;
+  const sans=design.typography.body.fontFamily;
+  function svg(body,number,title) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title"><title id="title">${title}</title><rect width="1080" height="1350" fill="${c.background}"/><g font-family="${sans}" fill="${c.text}"><text x="80" y="116" font-family="${mono}" font-size="32" font-weight="700">green_cursor<tspan fill="${c.accent}">_</tspan></text><text x="1000" y="111" text-anchor="end" font-family="${mono}" font-size="20" fill="${c.muted}">DESIGN / 0${number}</text><path d="M80 160H1000" stroke="${c['control-border']}"/>${body}<path d="M80 1200H1000" stroke="${c.line}"/><text x="80" y="1260" font-family="${mono}" font-size="21" fill="${c.muted}">GREEN CURSOR 0.1.0</text><text x="1000" y="1260" text-anchor="end" font-family="${mono}" font-size="22" fill="${c.muted}">0${number} / 03</text></g></svg>`;
+  }
+  const slides=[
+    ['Green Cursor 검정과 녹색의 터미널 디자인',`<text x="80" y="270" font-family="${mono}" font-size="23" fill="${c.accent}">[ BLACK / GREEN / TERMINAL ]</text><g font-family="${mono}" font-size="142" font-weight="700" letter-spacing="-11"><text x="68" y="470">GREEN</text><text x="68" y="640" fill="${c.accent}">CURSOR_</text></g><text x="80" y="760" font-size="44" font-weight="700">검정 위에 또렷하게.</text><text x="80" y="835" font-size="44" font-weight="700" fill="${c.accent}">녹색으로 분명하게.</text><rect x="80" y="930" width="920" height="170" fill="${c.surface}" stroke="${c['control-border']}"/><text x="115" y="995" font-family="${mono}" font-size="27" fill="${c['terminal-text']}">&gt; surface: opaque</text><text x="115" y="1050" font-family="${mono}" font-size="27" fill="${c['terminal-text']}">&gt; radius: 0px</text>`],
+    ['고정폭 제목과 밝은 본문',`<text x="80" y="285" font-family="${mono}" font-size="25" fill="${c.accent}">[ TYPE HIERARCHY ]</text><text x="80" y="410" font-size="68" font-weight="700" letter-spacing="-3">글자는 선명하게.</text>${[['01','TITLE_','고정폭 / 굵은 제목 / 분명한 위계'],['02','읽는 흐름을 유지하는 본문','고딕 / 18px / 충분한 행간'],['03','도움말과 상태 라벨','작은 크기 / 선명한 대비 / 일정한 간격']].map((r,i)=>`<g transform="translate(0 ${i*225})"><path d="M80 485H1000" stroke="${c.line}"/><text x="80" y="560" font-family="${mono}" font-size="25" fill="${c.accent}">${r[0]}</text><text x="170" y="565" font-family="${i===0?mono:sans}" font-size="${i===0?57:40}" font-weight="700">${r[1]}</text><text x="170" y="635" font-size="28" fill="${c.muted}">${r[2]}</text></g>`).join('')}`],
+    ['불투명 표면 직각 경계 분명한 상태',`<text x="80" y="275" font-family="${mono}" font-size="25" fill="${c.accent}">[ SURFACE / BORDER / STATE ]</text><g font-size="72" font-weight="700" letter-spacing="-3"><text x="80" y="430">불투명한 표면.</text><text x="80" y="550">직각의 경계.</text><text x="80" y="670" fill="${c.accent}">분명한 상태.</text></g><rect x="80" y="805" width="920" height="280" fill="${c.surface}" stroke="${c['control-border']}"/><g font-family="${mono}" font-size="31"><text x="120" y="875" fill="${c.muted}">surface <tspan fill="${c.text}">opaque</tspan></text><text x="120" y="945" fill="${c.muted}">radius  <tspan fill="${c.text}">0px</tspan></text><text x="120" y="1015" fill="${c.accent}">[ selected ] [ focus ]</text></g>`]
+  ];
+  fs.mkdirSync(path.join(folder,'downloads'),{recursive:true});
+  slides.forEach(([title,body],i)=>fs.writeFileSync(path.join(folder,`downloads/green-cursor-0${i+1}.svg`),svg(body,i+1,title)));
+}

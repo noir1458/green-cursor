@@ -1,0 +1,77 @@
+[
+  {
+    "id": "color",
+    "label": "색상",
+    "kicker": "01 / COLOUR",
+    "file": "article.html",
+    "title": "검정 배경과 녹색 강조의 역할",
+    "summary": "배경은 불투명하게, 본문은 밝게, 주요 행동은 녹색으로 표시합니다. 색상과 경계를 함께 사용해 정보와 상태를 구분합니다.",
+    "sections": [
+      {
+        "id": "roles",
+        "heading": "본문과 강조를 분리합니다",
+        "html": "<p>Green Cursor의 기본 화면은 검정 배경과 밝은 본문을 사용합니다. 선명한 녹색은 제목·선택·주요 행동에 집중합니다. 긴 문단 전체를 강조색으로 채우기보다 역할에 따라 색을 나눕니다.</p><div class=\"c-table-wrap\"><table class=\"c-table\"><thead><tr><th>역할</th><th>기준</th><th>적용</th></tr></thead><tbody><tr><td>배경</td><td>#080C09</td><td>전체 바탕</td></tr><tr><td>표면</td><td>#0E1711</td><td>입력과 터미널</td></tr><tr><td>본문</td><td>#DCEBE0</td><td>긴 문단</td></tr><tr><td>보조 글자</td><td>#9AB5A1</td><td>라벨과 도움말</td></tr><tr><td>녹색 강조</td><td>#72FF8D</td><td>주요 행동과 선택</td></tr></tbody></table></div><p>표면은 배경보다 약간 밝은 불투명 색으로 구분합니다. 배경이 비치거나 글자의 윤곽이 번지지 않게 유지합니다.</p>"
+      },
+      {
+        "id": "pairs",
+        "heading": "표면과 글자를 한 쌍으로 정합니다",
+        "html": "<p>녹색 채움 위에는 짙은 on-accent 글자를 사용합니다. 어두운 표면의 본문·도움말·라벨은 각각의 대비를 확인합니다. 밝은 대체 테마에서도 같은 역할 이름을 유지합니다.</p><div class=\"code-block\"><div class=\"code-toolbar\"><span>DESIGN / CSS</span><button class=\"copy-button\" type=\"button\" data-copy-code>코드 복사</button></div><pre><code>.primary-action {\n  background: var(--color-accent);\n  color: var(--color-on-accent);\n  border: 1px solid var(--color-accent);\n  border-radius: 0;\n}</code></pre><p class=\"code-status\" role=\"status\" aria-live=\"polite\"></p></div><blockquote>강조는 녹색으로, 읽는 내용은 선명한 글자로.</blockquote>"
+      },
+      {
+        "id": "states",
+        "heading": "상태에는 라벨을 함께 표시합니다",
+        "html": "<p>완료는 결과 문구와 녹색, 오류는 오류 문구와 붉은 경계를 함께 표시합니다. 선택된 필터는 채움과 선택 상태를 제공하고, 키보드 초점은 별도의 외곽선으로 표시합니다.</p><p>장식용 line과 조작용 control-border를 구분합니다. 얇은 선은 내용을 나누고, 입력 테두리는 실제 조작 위치를 보여줍니다.</p>"
+      }
+    ]
+  },
+  {
+    "id": "typography",
+    "label": "글자",
+    "kicker": "02 / TYPE",
+    "file": "article-type.html",
+    "title": "고정폭 제목과 선명한 본문",
+    "summary": "영문 제목과 라벨에는 고정폭 서체를, 긴 한글 문단에는 고딕을 사용합니다. 글자 크기·굵기·행간으로 위계를 만듭니다.",
+    "sections": [
+      {
+        "id": "roles",
+        "heading": "고정폭 서체의 역할을 정합니다",
+        "html": "<p>영문 전시 제목은 고정폭 88px·700, 페이지 제목은 48px·700을 기본으로 합니다. 작은 영문 라벨에도 고정폭 서체를 사용해 터미널의 인상을 연결합니다. 한글 제목과 문단은 시스템 고딕으로 표시합니다.</p><div class=\"c-table-wrap\"><table class=\"c-table\"><thead><tr><th>역할</th><th>기준</th><th>적용</th></tr></thead><tbody><tr><td>전시 제목</td><td>88px / 700</td><td>영문 스타일 이름</td></tr><tr><td>페이지 제목</td><td>48px / 700</td><td>페이지 주제</td></tr><tr><td>절 제목</td><td>30px / 700</td><td>내용 단위</td></tr><tr><td>본문</td><td>18px / 1.85</td><td>긴 문단</td></tr><tr><td>보조 글자</td><td>14px / 1.7</td><td>도움말과 라벨</td></tr></tbody></table></div><p>글자에 발광이나 흐림을 적용하지 않습니다. 영문·한글·숫자를 함께 넣고 획과 줄바꿈을 확인합니다.</p>"
+      },
+      {
+        "id": "reading",
+        "heading": "본문은 안정적인 너비로 읽게 합니다",
+        "html": "<p>긴 문단은 최대 720px, 18px·행간 1.85를 사용합니다. 제목과 설명의 차이를 충분히 두고, 보조 글자도 배경에서 분명히 구분되도록 합니다.</p><div class=\"code-block\"><div class=\"code-toolbar\"><span>DESIGN / CSS</span><button class=\"copy-button\" type=\"button\" data-copy-code>코드 복사</button></div><pre><code>.prose {\n  max-width: 720px;\n  font-size: 18px;\n  line-height: 1.85;\n  color: var(--color-text);\n}</code></pre><p class=\"code-status\" role=\"status\" aria-live=\"polite\"></p></div><blockquote>글자 모양은 또렷하게, 읽는 흐름은 일정하게.</blockquote>"
+      },
+      {
+        "id": "responsive",
+        "heading": "모바일에서도 본문 크기를 유지합니다",
+        "html": "<p>700px 이하에서는 전시 제목 52px, 페이지 제목 34px를 기준으로 줄입니다. 본문은 18px를 유지합니다. 긴 제목은 여러 줄로 흐르게 하고 링크 영역은 제목 전체를 포함합니다.</p><p>코드는 고정폭 글자와 별도 스크롤 영역으로 구성합니다. 페이지 전체의 가로 스크롤을 만들지 않도록 확인합니다.</p>"
+      }
+    ]
+  },
+  {
+    "id": "layout",
+    "label": "구조",
+    "kicker": "03 / STRUCTURE",
+    "file": "article-layout.html",
+    "title": "직각 경계와 상태로 구성하는 화면",
+    "summary": "직각 패널·불투명 표면·일정한 간격을 사용합니다. 형태와 배치가 조작 위치와 콘텐츠의 순서를 드러내도록 구성합니다.",
+    "sections": [
+      {
+        "id": "boundaries",
+        "heading": "경계는 단순하고 분명하게 둡니다",
+        "html": "<p>모서리는 0px, 기본 경계는 1px를 사용합니다. 그림자와 흐림 대신 표면 색과 선으로 영역을 나눕니다. 터미널 헤더와 본문도 같은 경계 체계로 구분합니다.</p><div class=\"c-table-wrap\"><table class=\"c-table\"><thead><tr><th>역할</th><th>기준</th><th>적용</th></tr></thead><tbody><tr><td>전체 너비</td><td>1200px</td><td>소개와 목록</td></tr><tr><td>읽기 열</td><td>720px</td><td>긴 본문</td></tr><tr><td>바깥 여백</td><td>40px / 20px</td><td>데스크톱 / 모바일</td></tr><tr><td>모서리</td><td>0px</td><td>버튼·입력·패널</td></tr><tr><td>표면</td><td>불투명</td><td>모든 기본 영역</td></tr></tbody></table></div><p>4·8·12·16·24·32·48·64·96px 간격을 반복합니다. 라벨과 입력은 가까이, 새로운 절은 넓은 간격으로 구분합니다.</p>"
+      },
+      {
+        "id": "focus",
+        "heading": "선택과 초점을 구분합니다",
+        "html": "<p>선택은 녹색 채움과 라벨로, 키보드 초점은 3px 외곽선과 4px 간격으로 표시합니다. 버튼과 링크는 최소 44px 조작 높이를 기준으로 합니다.</p><div class=\"code-block\"><div class=\"code-toolbar\"><span>DESIGN / CSS</span><button class=\"copy-button\" type=\"button\" data-copy-code>코드 복사</button></div><pre><code>:focus-visible {\n  outline: 3px solid var(--color-focus);\n  outline-offset: 4px;\n}\n.panel {\n  background: var(--color-surface);\n  border: 1px solid var(--color-line);\n  border-radius: 0;\n}</code></pre><p class=\"code-status\" role=\"status\" aria-live=\"polite\"></p></div><blockquote>색·라벨·경계를 함께 사용해 현재 상태를 설명합니다.</blockquote>"
+      },
+      {
+        "id": "responsive",
+        "heading": "좁은 화면은 한 열로 재배치합니다",
+        "html": "<p>소개·문서·폼을 한 열로 전환하고 코드와 넓은 표는 영역 안에서만 스크롤합니다. 장식보다 라벨과 본문이 먼저 읽히도록 순서를 유지합니다.</p><p>카드뉴스에서도 검정 바탕·녹색 강조·고정폭 제목을 공유합니다. 한 장의 정보량을 줄이고 안전 여백을 확보합니다.</p>"
+      }
+    ]
+  }
+]
